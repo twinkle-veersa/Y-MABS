@@ -5,6 +5,7 @@ import { ApiService } from '@shared/services/api.service';
 import { sanitizeArrayResponse } from '@shared/utils/utility.functions';
 import { ProfileInfo } from '../../app/pages/profile/profile.model';
 import { ENDPOINTS } from '@constants/profile';
+import { firstValueFrom } from 'rxjs';
 
 const MINUTES_UNITL_AUTO_LOGOUT = 14; // in mins
 const CHECK_INTERVAL = 30000; // in ms
@@ -22,6 +23,10 @@ export class DataService {
   );
   userDetails = computed(() => this.accountInfoRs.value()?.Payload.UserDetails);
   userPrescribers = computed(() => this.accountInfoRs.value()?.Payload.Providers);
+
+  readonly eSignStatus = signal<string | null>(null);
+  readonly eSignStatusLoading = signal(false);
+  readonly eSignStatusFetched = signal(false);
   sortedPatients = computed(() => {
     const payload = sanitizeArrayResponse(this.caseDataRs.value()?.Payload) ?? [];
     return payload
@@ -143,6 +148,39 @@ export class DataService {
       };
     }
     return null;
+  }
+
+  providerIdForEsign(): number | null {
+    return (
+      this.activePrescribers()?.[0]?.ProviderId ?? this.userPrescribers()?.[0]?.ProviderId ?? null
+    );
+  }
+
+  async refreshESignStatus(): Promise<string | null> {
+    const id = this.providerIdForEsign();
+    if (id == null) return null;
+
+    this.eSignStatusLoading.set(true);
+    try {
+      const res = await firstValueFrom(this.api.getEsignatureStatus(id));
+      const status = res?.Payload?.Status ?? null;
+      this.eSignStatus.set(status);
+      return status;
+    } catch {
+      return this.eSignStatus();
+    } finally {
+      this.eSignStatusLoading.set(false);
+      this.eSignStatusFetched.set(true);
+    }
+  }
+
+  isESignActive(): boolean {
+    const s = this.eSignStatus();
+    return s === 'Verified' || s === 'Registered';
+  }
+
+  shouldEnableESign(): boolean {
+    return this.eSignStatus() === 'Verified';
   }
 
   private get lastAction() {

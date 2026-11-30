@@ -1,15 +1,12 @@
 import { FieldConfig } from '@shared/models';
 import { REGEX } from './regex';
 import { stateOptions } from './dropdown-options';
-import { environment } from 'environments/environment';
 
 export const SETTING_TABS = [
   { id: 'practice', label: 'Practice' },
   { id: 'e-sign', label: 'E-Sign' }
 ] as const;
 export type SettingTab = (typeof SETTING_TABS)[number]['id'];
-
-export const E_SIGN_STORAGE_KEY = 'esign-verified';
 
 export const SETTING: {
   practice: {
@@ -53,13 +50,13 @@ export const SETTING: {
       `Your Social Security Number`,
       `Prescribing information such as DEA and NPI numbers`
     ],
-    verifyUrl: `https://www.id.me/`,
+    verifyUrl: `https://account.id.me/overview`,
     verifyLabel: `Verify With ID.me`,
     about: `ID.me is our trusted technology provider in helping to keep your personal information safe. They specialize in digital identity protection and help us make sure you're you—and not someone pretending to be you—before we give you the ability to e-prescribe. We have partnered with ID.me to elevate our verification security level to the highest identity verification standards set by the National Institute of Standards and Technology (NIST).`,
     contact: `Please call the Y-mAbs Connect with any questions at 1-833-339-6227.`,
     active: {
       title: `Your E-Signature Account is Active`,
-      content: `You have verified your identity with ID.me and can use the e-prescribing capabilities of the ViiVConnect enrollment process. To change any ID.me account details or multi-factor authentication methods, please visit ID.me.`
+      content: `You have verified your identity with ID.me and can use the e-prescribing capabilities of the Y-mAbs Connect enrollment process. To change any ID.me account details or multi-factor authentication methods, please visit`
     }
   },
   forms: {
@@ -133,20 +130,3 @@ export const SETTING: {
   },
   exitConfirmation: `Are you sure you want to exit the account settings? <br /> You have not saved your changes.`
 };
-export const ENDPOINTS = {
-  idMeVerify: 'portal/idme/verify'
-};
-
-export const ID_ME_MOCK = {
-  enabled: !environment.production,
-  delayMs: 1000,
-  response: {
-    Status: 'SUCCESS',
-    Payload: {
-      IsVerified: true,
-      VerifiedOn: '2026-11-20T00:00:00Z',
-      IdMeUserId: 'dummy-idme-user'
-    },
-    Errors: []
-  }
-} as const;

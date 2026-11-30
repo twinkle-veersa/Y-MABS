@@ -8,6 +8,7 @@ import * as CryptoJS from 'crypto-js';
 import { map, Observable } from 'rxjs';
 import { PdfResponse } from 'app/pages/home/enrollment/enrollment.component';
 import { LoginRes } from 'app/pages/auth/login/login.component';
+import { IdMeStatusPayload } from 'app/pages/home/settings/settings.model';
 
 export const LOADER_DISABLED = new HttpContextToken<boolean>(() => false);
 
@@ -150,6 +151,12 @@ export class ApiService {
       `https://ext-api.pharmacord.com/portalqa/api/v1.0/documents/signed/content/${caseId}?docType=${docType}`,
       { responseType: 'blob' }
     );
+  }
+
+  getEsignatureStatus(portalAccountPkId: number) {
+    return this.call.get<IdMeStatusPayload>('idme/status', {
+      parameter: portalAccountPkId
+    });
   }
 
   getDecryptedValue(key: string) {

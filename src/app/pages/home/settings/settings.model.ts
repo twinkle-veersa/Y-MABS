@@ -46,13 +46,6 @@ export interface UserDetails {
   AccountStatus?: string | null;
 }
 
-export interface IdMeVerifyReq {
-  Email: string;
-  PortalAccountId: number;
-}
-
-export interface IdMeVerifyRes {
-  IsVerified: boolean;
-  VerifiedOn: string;
-  IdMeUserId: string;
+export interface IdMeStatusPayload {
+  Status: string;
 }

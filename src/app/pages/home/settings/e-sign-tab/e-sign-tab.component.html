@@ -19,7 +19,7 @@
     <button
       class="id-me-btn"
       type="button"
-      [disabled]="isVerifying()"
+      [disabled]="isVerifying() || isPending()"
       [attr.aria-busy]="isVerifying()"
       (click)="verify()">
       <span class="check"><app-icon icon="check-circle" /></span>
