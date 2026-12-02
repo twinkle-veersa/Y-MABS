@@ -95,8 +95,7 @@
         <div class="action-item profile-section">
           <img src="user.svg" width="28" height="28" alt="" aria-hidden="true" />
           <a [routerLink]="['home', 'profile']" class="profile-name">
-            <span>Welcome</span>
-            {{ api.tokenInfo()?.acctname }}
+            Welcome {{ api.tokenInfo()?.acctname }}
           </a>
         </div>
 

@@ -20,9 +20,14 @@ body {
 }
 
 .heading {
-  // font-family: var.$heading-font;
   font-weight: 500;
   color: var.$dark;
+}
+
+app-header-wrap .header-wrap .subhead a {
+  color: #addff7;
+  text-decoration: underline;
+  white-space: nowrap;
 }
 
 .container {

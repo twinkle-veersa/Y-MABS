@@ -156,7 +156,7 @@ export const PATIENT_DETAIL_FIELDS: Record<string, PatientDetailFields> = {
   coverage: {
     left: [
       { label: 'Product Covered?', key: 'ProductOrServiceCovered' },
-      { label: 'J-Code', key: 'BillingCodes' },
+      { label: 'Billing Code', key: 'BillingCodes' },
       { label: 'Copay', key: 'Copay' }
     ],
     right: []

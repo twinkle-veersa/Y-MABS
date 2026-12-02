@@ -24,8 +24,8 @@ pipeline {
                     }
 
                     def envName = env.BRANCH_NAME.toLowerCase()
-                    def tarName = "MERCK_HCP_${envName}.tar.gz"
-                    def targetDir = "/var/www/merck-hcp-${envName}"
+                    def tarName = "YAMBS_HCP_${envName}.tar.gz"
+                    def targetDir = "/var/www/yambs-hcp-${envName}"
                     def nonProdservers  = ['20.185.67.214', '52.170.192.210']
                     def prodservers     = ['20.185.67.214', '52.170.192.210']
 
@@ -40,7 +40,7 @@ pipeline {
                     buildAndPackage = {
                         dir(workspace) {
                             sh "yarn build:${envName}"
-                            sh "tar -zcvf ${tarName} -C ./dist/merck-hcp/browser ."
+                            sh "tar -zcvf ${tarName} -C ./dist/yambs-hcp/browser ."
                         }
                     }
 

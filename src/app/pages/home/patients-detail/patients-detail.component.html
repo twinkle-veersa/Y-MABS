@@ -8,10 +8,14 @@
     </div>
     <div class="actions">
       <a class="page-action" routerLink="/home/my-patients"
-        ><app-icon icon="chevron-left" aria-hidden="true" />{{ content.back }}</a
+        ><app-icon icon="chevron-left" aria-hidden="true" height="1.25rem" width="1.25rem" />{{
+          content.back
+        }}</a
       >
       <button type="button" class="page-action" (click)="print()">
-        <app-icon icon="print" aria-hidden="true" />{{ content.print }}
+        <app-icon icon="print" aria-hidden="true" height="1.25rem" width="1.25rem" />{{
+          content.print
+        }}
       </button>
     </div>
   </header>

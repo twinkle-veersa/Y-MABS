@@ -99,7 +99,12 @@ export class DashboardComponent {
       },
       plugins: {
         legend: { display: false },
-        tooltip: { callbacks: { label: item => `${DASHBOARD.chart}: ${item.raw}` } }
+        tooltip: {
+          callbacks: {
+            title: items => items.map(item => item.label.replaceAll(',', ' ')),
+            label: item => `${DASHBOARD.chart}: ${item.raw}`
+          }
+        }
       },
       onClick: (_event, elements) => {
         const index = elements[0]?.index;

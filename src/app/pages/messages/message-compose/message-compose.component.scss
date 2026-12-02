@@ -392,7 +392,7 @@ footer {
   }
   .p-editor {
     @include mix.flexColumn;
-    .p-editor-content {
+    .p-editor-content.ql-snow {
       order: 0;
       border: 0;
       min-height: clamp(18rem, 42vh, 34rem);

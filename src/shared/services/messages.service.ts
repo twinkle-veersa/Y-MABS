@@ -49,7 +49,7 @@ export class MessagesService {
       Subject: original?.subject ?? draft.subject.trim(),
       Body: draft.body,
       PortalMessageCategory: { Id: original?.portalMessageCategory.id ?? draft.category },
-      MessageThreadId: reply?.threadId ?? null,
+      MessageThreadId: reply ? Number(reply.threadId) : null,
       RelatedPatientPkId: original ? original.relatedPatientPkId : draft.patientId,
       RelatedFaciltyPkId: original ? original.relatedFaciltyPkId : draft.facilityId,
       ParentPortalMessageId: original?.portalMessagePkId ?? null,
@@ -78,7 +78,7 @@ export class MessagesService {
 
   archive(threadId: number, archived: boolean) {
     return this.action(API.MESSAGE_MARK_ARCHIVE, {
-      MessageThreadId: threadId,
+      MessageThreadId: Number(threadId),
       ArchiveFlag: archived
     });
   }
